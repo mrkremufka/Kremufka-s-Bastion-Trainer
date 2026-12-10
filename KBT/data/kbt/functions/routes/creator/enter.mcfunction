@@ -1,4 +1,5 @@
 execute if score #ss_wait kbt.settings matches 1 in minecraft:the_nether run function kbt:savestate/cancel
+execute if score @s kbt.ri_sort matches 1 run function kbt:routes/practice/inv/sort/cancel_silent
 function kbt:movement/playlist/cancel
 execute if score #gp_loading kbt.settings matches 1.. run function kbt:practice/loading/cancel
 function kbt:routes/practice/stop
@@ -16,6 +17,10 @@ execute if entity @s[gamemode=spectator] run scoreboard players set @s kbt.rc_mo
 scoreboard players set @s kbt.creator 1
 scoreboard players set @s kbt.rc_use 0
 scoreboard players set @s kbt.rc_carrot 0
+scoreboard players set @s kbt.rc_chest 0
+scoreboard players set @s kbt.rc_barrel 0
+scoreboard players set @s kbt.rc_trapped 0
+scoreboard players set @s kbt.rc_shulker 0
 scoreboard players set @s kbt.rc_cd 0
 gamemode creative @s
 function kbt:arena/mark_creative_dirty

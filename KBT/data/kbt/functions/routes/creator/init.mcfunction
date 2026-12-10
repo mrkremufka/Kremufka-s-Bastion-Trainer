@@ -27,6 +27,10 @@ scoreboard objectives add kbt.rc_splash minecraft.used:minecraft.splash_potion
 scoreboard objectives add kbt.rc_exit dummy
 scoreboard objectives add kbt.rc_use minecraft.used:minecraft.warped_fungus_on_a_stick
 scoreboard objectives add kbt.rc_carrot minecraft.used:minecraft.carrot_on_a_stick
+scoreboard objectives add kbt.rc_chest minecraft.custom:minecraft.open_chest
+scoreboard objectives add kbt.rc_barrel minecraft.custom:minecraft.open_barrel
+scoreboard objectives add kbt.rc_trapped minecraft.custom:minecraft.trigger_trapped_chest
+scoreboard objectives add kbt.rc_shulker minecraft.custom:minecraft.open_shulker_box
 scoreboard objectives add kbt.rc_cd dummy
 scoreboard objectives add kbt.rc_mode dummy
 scoreboard objectives add kbt.rc_type dummy

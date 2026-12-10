@@ -21,6 +21,8 @@ scoreboard players set #rp_draft_id kbt.settings 0
 execute store result score #rp_draft_id kbt.settings run data get storage kbt:routes draft.id
 execute if score #rp_draft_id kbt.settings = #rc_target kbt.settings run data modify storage kbt:routes draft.layout set from storage kbt:route_runtime write_record.layout
 execute if score #rp_draft_id kbt.settings = #rc_target kbt.settings if data storage kbt:route_runtime write_record.mobs run data modify storage kbt:routes draft.mobs set from storage kbt:route_runtime write_record.mobs
+execute if score #rp_draft_id kbt.settings = #rc_target kbt.settings unless data storage kbt:route_runtime write_record.start_items[0] run data remove storage kbt:routes draft.start_items
+execute if score #rp_draft_id kbt.settings = #rc_target kbt.settings if data storage kbt:route_runtime write_record.start_items[0] run data modify storage kbt:routes draft.start_items set from storage kbt:route_runtime write_record.start_items
 execute if score #rp_draft_id kbt.settings = #rc_target kbt.settings if data storage kbt:route_runtime write_record.mobs if data storage kbt:routes editor.history[0] run data modify storage kbt:routes editor.history[].mobs set from storage kbt:route_runtime write_record.mobs
 execute if score #rp_draft_id kbt.settings = #rc_target kbt.settings if data storage kbt:route_runtime write_record.mobs if data storage kbt:routes editor.redo[0] run data modify storage kbt:routes editor.redo[].mobs set from storage kbt:route_runtime write_record.mobs
 execute if score #rp_draft_id kbt.settings = #rc_target kbt.settings if data storage kbt:routes editor.history[0] run data modify storage kbt:routes editor.history[].layout set from storage kbt:route_runtime write_record.layout

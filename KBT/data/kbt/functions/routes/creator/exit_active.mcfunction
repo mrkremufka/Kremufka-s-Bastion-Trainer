@@ -9,6 +9,7 @@ function kbt:routes/creator/naming/clear
 execute in minecraft:the_nether run kill @e[type=minecraft:armor_stand,tag=kbt.rc_preview]
 execute in minecraft:the_nether run kill @e[type=minecraft:armor_stand,tag=kbt.rc_preview_origin]
 execute in minecraft:the_nether run kill @e[type=minecraft:armor_stand,tag=kbt.rc_ray]
+execute in minecraft:the_nether run kill @e[type=minecraft:item,tag=kbt.rp_saved_item,x=936,y=128,z=936,dx=127,dy=127,dz=127]
 data remove storage kbt:route_runtime preview_queue
 data remove storage kbt:routes editor.pending
 scoreboard players set #rc_confirm kbt.settings 0
@@ -19,6 +20,8 @@ clear @s minecraft:carrot_on_a_stick{kbtRouteWand:1b}
 clear @s minecraft:snowball{kbtRouteControl:1}
 clear @s minecraft:egg{kbtRouteControl:2}
 clear @s minecraft:splash_potion{kbtRouteControl:3}
+execute if score @s kbt.rc_invedit matches 1 run clear @s
+scoreboard players set @s kbt.rc_invedit 0
 scoreboard players set @s kbt.rc_exit 0
 scoreboard players set @s kbt.rc_splash 0
 scoreboard players set @s kbt.creator 0

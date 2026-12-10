@@ -4,5 +4,8 @@ execute if data storage kbt:route_practice route.mobs run data modify storage kb
 scoreboard players set #rp_mob_policy kbt.settings 0
 execute unless data storage kbt:route_practice route{mode:"movement"} run function kbt:routes/practice/mobs/policy/prepare
 execute unless data storage kbt:route_practice route.mobs unless data storage kbt:route_mobs queue[0] run tellraw @s {"text":"This older route has no saved mobs Recreate it with Create Route or bind a clean bastion with mobs","color":"yellow"}
+function kbt:routes/practice/mobs/set_runner
 execute if data storage kbt:route_mobs queue[0] run function kbt:routes/practice/mobs/next
+data remove storage kbt:route_mobs runner_uuid
+function kbt:routes/practice/items/restore_frozen
 function kbt:debug/initialize
