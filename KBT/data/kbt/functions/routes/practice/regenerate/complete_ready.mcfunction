@@ -7,7 +7,7 @@ kill @e[type=minecraft:armor_stand,tag=kbt.rp_start_point]
 gamemode survival @s
 execute in minecraft:the_nether at @s run function kbt:practice/extinguish
 effect give @s minecraft:instant_health 1 10 true
-function kbt:loadout/apply
+function kbt:routes/practice/inv/apply
 function kbt:arena/drop_cleanup/begin
 function kbt:practice/clear_drops
 tag @s add kbt.rp_runner

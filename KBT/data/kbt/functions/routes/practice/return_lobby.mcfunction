@@ -1,4 +1,5 @@
 function kbt:movement/playlist/cancel
+execute if score @s kbt.ri_sort matches 1 run function kbt:routes/practice/inv/sort/cancel_silent
 function kbt:routes/practice/stop
 tag @s remove kbt.rp_respawn
 tag @s remove kbt.rp_phase_respawn

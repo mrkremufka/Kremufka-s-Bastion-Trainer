@@ -20,7 +20,7 @@ gamemode survival @s
 scoreboard players set #rp_no_time kbt.settings 0
 execute in minecraft:the_nether at @s run function kbt:practice/extinguish
 effect give @s minecraft:instant_health 1 10 true
-function kbt:loadout/apply
+function kbt:routes/practice/inv/apply
 function kbt:arena/drop_cleanup/begin
 function kbt:practice/clear_drops
 function kbt:practice/movement/arm
@@ -32,3 +32,4 @@ function kbt:routes/practice/stage/begin
 execute if score #rp_active kbt.settings matches 1 run function kbt:routes/practice/hooks/start
 execute if score #rp_active kbt.settings matches 1 if entity @s[tag=kbt.sj_practice] run function kbt:movement/specific/loop/menu
 execute if score #rp_active kbt.settings matches 1 if score #mv_playlist kbt.settings matches 1 if data storage kbt:movement_playlist session{kind:"saved"} run function kbt:movement/playlists/loop/menu
+execute if score #rp_active kbt.settings matches 1 if data storage kbt:route_practice route.start_inventory[0] run function kbt:routes/practice/inv/announce

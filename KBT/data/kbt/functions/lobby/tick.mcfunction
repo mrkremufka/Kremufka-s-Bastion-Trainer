@@ -8,4 +8,4 @@ execute unless score #rp_job kbt.settings matches 1.. as @a[tag=kbt.in_lobby,gam
 tag @a[scores={kbt.run=1..}] remove kbt.in_lobby
 execute as @a[tag=kbt.had_lobby,tag=!kbt.in_lobby] run function kbt:settings/clear_tokens
 execute if score #kbt_tick20 kbt.settings matches 0 run effect give @a[tag=kbt.in_lobby] minecraft:fire_resistance 5 0 true
-execute if score #kbt_tick20 kbt.settings matches 0 run effect give @a[tag=kbt.in_lobby] minecraft:saturation 5 0 true
+execute if score #kbt_tick5 kbt.settings matches 0 run effect give @a[tag=kbt.in_lobby,nbt=!{foodLevel:20}] minecraft:saturation 1 0 true

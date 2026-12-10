@@ -1,0 +1,16 @@
+{
+  "criteria": {
+    "hit": {
+      "trigger": "minecraft:player_hurt_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:piglin",
+          "nbt": "{Tags:[\"bastion_mob\"]}"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "kbt:routes/creator/aggro/hit"
+  }
+}
