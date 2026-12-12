@@ -1,0 +1,4 @@
+execute if score #kbt_tick100 kbt.settings matches 0 as @e[type=minecraft:pufferfish,tag=kbt.gb_buttons] run data merge entity @s {Air:300s,PuffState:0,Health:1024.0f}
+execute if score #kbt_tick20 kbt.settings matches 0 positioned -1000.95 130.5 -996.5 if entity @a[distance=..32] unless entity @e[type=minecraft:pufferfish,tag=kbt.gb_buttons,tag=kbt.gb_learning,distance=..1] run function kbt:misc/gold/buttons/create
+execute if score #kbt_tick20 kbt.settings matches 0 positioned -1000.95 130.5 -996.5 if entity @a[distance=..32] unless entity @e[type=minecraft:pufferfish,tag=kbt.gb_buttons,tag=kbt.gb_practice,distance=..1] run function kbt:misc/gold/buttons/create
+execute unless score #gb_shown_mode kbt.settings = #gb_mode kbt.settings if entity @e[type=minecraft:armor_stand,tag=kbt.gb_buttons] run function kbt:misc/gold/buttons/render

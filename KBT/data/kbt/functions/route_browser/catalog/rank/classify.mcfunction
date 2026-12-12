@@ -1,3 +1,5 @@
+scoreboard players set #rank_max_limit kbt.settings 8640000
+execute if data storage kbt:route_rank view{playlist:1b} run scoreboard players set #rank_max_limit kbt.settings 2147483647
 scoreboard players set #rank_tier kbt.settings 0
 execute if data storage kbt:route_rank thresholds{enabled:1b} if score #rank_count kbt.settings matches 1..10 run scoreboard players set #rank_tier kbt.settings 1
 scoreboard players operation #rank_compare_cs kbt.settings = #rank_average_cs kbt.settings
@@ -8,22 +10,22 @@ execute if score #rank_count kbt.settings matches 1..10 run scoreboard players o
 execute if score #rank_remainder kbt.settings matches 1.. run scoreboard players add #rank_compare_cs kbt.settings 1
 scoreboard players set #rank_limit kbt.settings 0
 execute store result score #rank_limit kbt.settings run data get storage kbt:route_rank thresholds.iron
-execute if score #rank_tier kbt.settings matches 1.. if score #rank_limit kbt.settings matches 1..8640000 if score #rank_compare_cs kbt.settings <= #rank_limit kbt.settings run scoreboard players set #rank_tier kbt.settings 2
+execute if score #rank_tier kbt.settings matches 1.. if score #rank_limit kbt.settings matches 1.. if score #rank_limit kbt.settings <= #rank_max_limit kbt.settings if score #rank_compare_cs kbt.settings <= #rank_limit kbt.settings run scoreboard players set #rank_tier kbt.settings 2
 scoreboard players set #rank_limit kbt.settings 0
 execute store result score #rank_limit kbt.settings run data get storage kbt:route_rank thresholds.gold
-execute if score #rank_tier kbt.settings matches 1.. if score #rank_limit kbt.settings matches 1..8640000 if score #rank_compare_cs kbt.settings <= #rank_limit kbt.settings run scoreboard players set #rank_tier kbt.settings 3
+execute if score #rank_tier kbt.settings matches 1.. if score #rank_limit kbt.settings matches 1.. if score #rank_limit kbt.settings <= #rank_max_limit kbt.settings if score #rank_compare_cs kbt.settings <= #rank_limit kbt.settings run scoreboard players set #rank_tier kbt.settings 3
 scoreboard players set #rank_limit kbt.settings 0
 execute store result score #rank_limit kbt.settings run data get storage kbt:route_rank thresholds.emerald
-execute if score #rank_tier kbt.settings matches 1.. if score #rank_limit kbt.settings matches 1..8640000 if score #rank_compare_cs kbt.settings <= #rank_limit kbt.settings run scoreboard players set #rank_tier kbt.settings 4
+execute if score #rank_tier kbt.settings matches 1.. if score #rank_limit kbt.settings matches 1.. if score #rank_limit kbt.settings <= #rank_max_limit kbt.settings if score #rank_compare_cs kbt.settings <= #rank_limit kbt.settings run scoreboard players set #rank_tier kbt.settings 4
 scoreboard players set #rank_limit kbt.settings 0
 execute store result score #rank_limit kbt.settings run data get storage kbt:route_rank thresholds.diamond
-execute if score #rank_tier kbt.settings matches 1.. if score #rank_limit kbt.settings matches 1..8640000 if score #rank_compare_cs kbt.settings <= #rank_limit kbt.settings run scoreboard players set #rank_tier kbt.settings 5
+execute if score #rank_tier kbt.settings matches 1.. if score #rank_limit kbt.settings matches 1.. if score #rank_limit kbt.settings <= #rank_max_limit kbt.settings if score #rank_compare_cs kbt.settings <= #rank_limit kbt.settings run scoreboard players set #rank_tier kbt.settings 5
 scoreboard players set #rank_limit kbt.settings 0
 execute store result score #rank_limit kbt.settings run data get storage kbt:route_rank thresholds.netherite
-execute if score #rank_tier kbt.settings matches 1.. if score #rank_limit kbt.settings matches 1..8640000 if score #rank_compare_cs kbt.settings <= #rank_limit kbt.settings run scoreboard players set #rank_tier kbt.settings 6
+execute if score #rank_tier kbt.settings matches 1.. if score #rank_limit kbt.settings matches 1.. if score #rank_limit kbt.settings <= #rank_max_limit kbt.settings if score #rank_compare_cs kbt.settings <= #rank_limit kbt.settings run scoreboard players set #rank_tier kbt.settings 6
 scoreboard players set #rank_limit kbt.settings 0
 execute store result score #rank_limit kbt.settings run data get storage kbt:route_rank thresholds.tas
-execute if score #rank_tier kbt.settings matches 1.. if score #rank_limit kbt.settings matches 1..8640000 if score #rank_compare_cs kbt.settings <= #rank_limit kbt.settings run scoreboard players set #rank_tier kbt.settings 7
+execute if score #rank_tier kbt.settings matches 1.. if score #rank_limit kbt.settings matches 1.. if score #rank_limit kbt.settings <= #rank_max_limit kbt.settings if score #rank_compare_cs kbt.settings <= #rank_limit kbt.settings run scoreboard players set #rank_tier kbt.settings 7
 execute if score #rank_tier kbt.settings matches 0 run data modify storage kbt:route_rank view.rank set value "UNRANKED"
 execute if score #rank_tier kbt.settings matches 0 run data modify storage kbt:route_rank view.label set value '{"text":"","bold":true,"extra":[{"text":"U","color":"#A60024"},{"text":"N","color":"#B3072A"},{"text":"R","color":"#BF0E30"},{"text":"A","color":"#CC1636"},{"text":"N","color":"#D91D3B"},{"text":"K","color":"#E62541"},{"text":"E","color":"#F22C47"},{"text":"D","color":"#FF334D"}]}'
 execute if score #rank_tier kbt.settings matches 1 run data modify storage kbt:route_rank view.rank set value "Coal"

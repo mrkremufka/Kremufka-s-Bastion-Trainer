@@ -25,6 +25,7 @@ function kbt:debug/gold/init
 function kbt:practice/init
 function kbt:fake_warp/init
 function kbt:loadout/init
+function kbt:misc/init
 function kbt:routes/creator/init
 function kbt:routes/builtin/init
 function kbt:routes/setup/init

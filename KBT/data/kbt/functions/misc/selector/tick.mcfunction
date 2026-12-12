@@ -1,0 +1,4 @@
+execute if score #kbt_tick100 kbt.settings matches 0 as @e[type=minecraft:pufferfish,tag=kbt.misc_selector] run data merge entity @s {Air:300s,PuffState:0,Health:1024.0f}
+execute if score #kbt_tick20 kbt.settings matches 0 positioned -997.75 131 -997.25 if entity @a[distance=..32] unless entity @e[type=minecraft:armor_stand,tag=kbt.misc_selector,tag=kbt.misc_bridge_text,distance=..1] run function kbt:misc/selector/create_at
+execute if score #kbt_tick20 kbt.settings matches 0 positioned -997.75 131 -997.25 if entity @a[distance=..32] unless entity @e[type=minecraft:pufferfish,tag=kbt.misc_selector,tag=kbt.misc_bridge,distance=..1] run function kbt:misc/selector/create_at
+execute unless score #misc_shown_type kbt.settings = #misc_bastion kbt.settings if entity @e[type=minecraft:armor_stand,tag=kbt.misc_selector] run function kbt:misc/selector/render

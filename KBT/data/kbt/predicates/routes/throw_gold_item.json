@@ -1,0 +1,16 @@
+{
+  "condition": "minecraft:alternative",
+  "terms": [
+    {"condition":"minecraft:entity_properties","entity":"this","predicate":{"nbt":"{Item:{id:\"minecraft:gold_ingot\"}}"}},
+    {"condition":"minecraft:entity_properties","entity":"this","predicate":{"nbt":"{Item:{id:\"minecraft:gilded_blackstone\"}}"}},
+    {"condition":"minecraft:entity_properties","entity":"this","predicate":{"nbt":"{Item:{id:\"minecraft:golden_helmet\"}}"}},
+    {"condition":"minecraft:entity_properties","entity":"this","predicate":{"nbt":"{Item:{id:\"minecraft:golden_chestplate\"}}"}},
+    {"condition":"minecraft:entity_properties","entity":"this","predicate":{"nbt":"{Item:{id:\"minecraft:golden_leggings\"}}"}},
+    {"condition":"minecraft:entity_properties","entity":"this","predicate":{"nbt":"{Item:{id:\"minecraft:golden_boots\"}}"}},
+    {"condition":"minecraft:entity_properties","entity":"this","predicate":{"nbt":"{Item:{id:\"minecraft:golden_sword\"}}"}},
+    {"condition":"minecraft:entity_properties","entity":"this","predicate":{"nbt":"{Item:{id:\"minecraft:golden_pickaxe\"}}"}},
+    {"condition":"minecraft:entity_properties","entity":"this","predicate":{"nbt":"{Item:{id:\"minecraft:golden_axe\"}}"}},
+    {"condition":"minecraft:entity_properties","entity":"this","predicate":{"nbt":"{Item:{id:\"minecraft:golden_shovel\"}}"}},
+    {"condition":"minecraft:entity_properties","entity":"this","predicate":{"nbt":"{Item:{id:\"minecraft:golden_hoe\"}}"}}
+  ]
+}

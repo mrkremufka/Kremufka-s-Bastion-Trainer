@@ -11,5 +11,9 @@ execute if score @s kbt.loadout matches 10 run scoreboard players set #reverse_p
 execute if score @s kbt.loadout matches 11 run scoreboard players set #savestate_tool kbt.settings 0
 execute if score @s kbt.loadout matches 12 run scoreboard players set #savestate_tool kbt.settings 1
 execute if score @s kbt.loadout matches 9..12 run function kbt:loadout/menu
+execute if score @s kbt.loadout matches 13..15 run function kbt:loadout/rename/start
+execute if score @s kbt.loadout matches 16 run function kbt:loadout/rename/apply
+execute if score @s kbt.loadout matches 17 run function kbt:loadout/rename/clear
+execute if score @s kbt.loadout matches 17 run function kbt:loadout/menu
 scoreboard players set @s kbt.loadout 0
 scoreboard players enable @s kbt.loadout

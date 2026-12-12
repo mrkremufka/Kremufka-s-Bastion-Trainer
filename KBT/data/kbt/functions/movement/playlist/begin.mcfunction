@@ -13,4 +13,8 @@ scoreboard players set #mv_pb_eligible kbt.settings 1
 tag @s add kbt.mv_playlist
 tag @s add kbt.mv_context
 tag @s add kbt.rp_context
+scoreboard players operation #mr_bastion kbt.settings = #mv_bastion kbt.settings
+data modify storage kbt:movement_rank pool set from storage kbt:movement_playlist session.pool
+function kbt:movement/playlists/stats/default_key
+data modify storage kbt:movement_playlist session.stats_key set from storage kbt:playlist_stats key
 function kbt:movement/playlist/next
