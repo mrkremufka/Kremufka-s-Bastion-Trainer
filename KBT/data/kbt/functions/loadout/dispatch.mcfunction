@@ -1,3 +1,5 @@
+execute if score @s kbt.el_edit matches 1 run function kbt:loadout/editor/prompt
+execute if score @s kbt.el_edit matches 1 run scoreboard players set @s kbt.loadout 0
 execute if score @s kbt.loadout matches 1 run function kbt:loadout/edit/1
 execute if score @s kbt.loadout matches 2 run function kbt:loadout/edit/2
 execute if score @s kbt.loadout matches 3 run function kbt:loadout/edit/3

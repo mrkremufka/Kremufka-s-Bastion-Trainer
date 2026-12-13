@@ -4,6 +4,7 @@ execute unless data storage kbt:routes meta.revision run data modify storage kbt
 scoreboard players set #rb_dirty kbt.settings 1
 scoreboard objectives add kbt.rb_rowid dummy
 scoreboard objectives add kbt.rb_pick trigger
+scoreboard objectives add kbt.rb_info trigger
 scoreboard objectives add kbt.rb_page trigger
 function kbt:route_browser/catalog/favorites/init
 advancement revoke @a only kbt:route_browser/more_routes_click

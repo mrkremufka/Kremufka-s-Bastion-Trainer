@@ -9,3 +9,7 @@ scoreboard players enable @a kbt.rb_fav
 scoreboard players enable @a kbt.rb_filter
 scoreboard players set @a kbt.rb_pick 0
 scoreboard players set @a kbt.rb_page 0
+execute as @a[scores={kbt.rb_info=1..10}] run function kbt:route_browser/catalog/info/open
+execute as @a[scores={kbt.rb_info=11..12}] run function kbt:route_browser/catalog/info/navigate
+scoreboard players set @a kbt.rb_info 0
+scoreboard players enable @a kbt.rb_info

@@ -13,5 +13,6 @@ data modify storage kbt:routes draft.stage set from storage kbt:route_text pendi
 data remove storage kbt:route_edit selection
 execute in minecraft:the_nether run kill @e[type=minecraft:armor_stand,tag=kbt.rc_preview,tag=!kbt.rc_text_pending]
 data modify storage kbt:route_runtime preview_queue set value []
+execute if data storage kbt:route_text pending.element.text run function kbt:routes/creator/text/restore_content
 function kbt:routes/creator/text/spawn_pending
 function kbt:routes/creator/text/menu

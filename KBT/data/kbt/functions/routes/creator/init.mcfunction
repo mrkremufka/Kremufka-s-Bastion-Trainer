@@ -1,6 +1,7 @@
 scoreboard objectives add kbt.creator dummy
 scoreboard players set #rc_nav_quiet kbt.settings 0
 scoreboard objectives add kbt.rc_menu trigger
+scoreboard objectives add kbt.rc_info trigger
 scoreboard objectives add kbt.rc_rank trigger
 scoreboard objectives add kbt.rc_time trigger
 scoreboard objectives add kbt.rc_tier dummy

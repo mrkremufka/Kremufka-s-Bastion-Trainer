@@ -6,6 +6,7 @@ function kbt:routes/creator/text/clear
 data remove storage kbt:route_move session
 data remove storage kbt:route_edit selection
 function kbt:routes/creator/naming/clear
+clear @s minecraft:writable_book{kbtRouteInfo:1b}
 execute in minecraft:the_nether run kill @e[type=minecraft:armor_stand,tag=kbt.rc_preview]
 execute in minecraft:the_nether run kill @e[type=minecraft:armor_stand,tag=kbt.rc_preview_origin]
 execute in minecraft:the_nether run kill @e[type=minecraft:armor_stand,tag=kbt.rc_ray]

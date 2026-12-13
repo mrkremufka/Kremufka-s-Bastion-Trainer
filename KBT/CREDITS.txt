@@ -5,3 +5,4 @@ Full Bridge Lava Fix taken from WilbyWillBe's LBP Full Lava Fix
 https://github.com/WilbyWillBe/bastion/releases/tag/3.14.0-full_lava_fix
 Ranked Loot and Saturation selector adapted from awesome-03's LBP Extensions
 https://github.com/awesome-03/lbp-extensions
+Huge thanks to Yeetone and ymiTAS for helping me with making routes for the map <3

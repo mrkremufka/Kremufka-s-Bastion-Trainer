@@ -13,3 +13,5 @@ execute if entity @s[tag=kbt.rl_browser] as @a[tag=kbt.route_lobby_clicker,limit
 execute if entity @s[tag=kbt.ml_create] as @a[tag=kbt.route_lobby_clicker,limit=1] at @s run function kbt:movement/creator/button/open
 execute if entity @s[tag=kbt.ml_drafts] as @a[tag=kbt.route_lobby_clicker,limit=1] at @s run function kbt:movement/creator/button/open_drafts
 execute if entity @s[tag=kbt.ml_browser] as @a[tag=kbt.route_lobby_clicker,limit=1] at @s run function kbt:movement/creator/button/open_browser
+execute if entity @s[tag=kbt.lobby_loadout] run scoreboard players set @e[type=minecraft:pufferfish,tag=kbt.lobby_loadout,distance=..1.5] kbt.ui_cd 10
+execute if entity @s[tag=kbt.lobby_loadout] as @a[tag=kbt.route_lobby_clicker,limit=1] at @s run function kbt:routes/lobby/buttons/open_loadout

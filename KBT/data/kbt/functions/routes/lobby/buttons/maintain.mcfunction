@@ -20,3 +20,10 @@ execute positioned -1003.5 130.3 1001.20 unless entity @e[type=minecraft:pufferf
 execute positioned -1003.5 130.3 1001.50 unless entity @e[type=minecraft:pufferfish,tag=kbt.rl_import,distance=..0.07] run function kbt:routes/lobby/buttons/create_import
 execute positioned -1003.5 130.3 1001.80 unless entity @e[type=minecraft:pufferfish,tag=kbt.rl_import,distance=..0.07] run function kbt:routes/lobby/buttons/create_import
 execute positioned -1003.5 130.3 1002.10 unless entity @e[type=minecraft:pufferfish,tag=kbt.rl_import,distance=..0.07] run function kbt:routes/lobby/buttons/create_import
+execute positioned -996 129.35 1001 unless entity @e[type=minecraft:armor_stand,tag=kbt.lobby_loadout,distance=..0.1] run function kbt:routes/lobby/buttons/create
+execute positioned -995.35 129.65 1001.0 unless entity @e[type=minecraft:pufferfish,tag=kbt.lobby_loadout,distance=..0.12] run function kbt:routes/lobby/buttons/create
+execute positioned -995.35 129.65 1001.25 unless entity @e[type=minecraft:pufferfish,tag=kbt.lobby_loadout,distance=..0.12] run function kbt:routes/lobby/buttons/create
+execute positioned -995.35 129.65 1001.5 unless entity @e[type=minecraft:pufferfish,tag=kbt.lobby_loadout,distance=..0.12] run function kbt:routes/lobby/buttons/create
+execute positioned -995.35 129.65 1001.75 unless entity @e[type=minecraft:pufferfish,tag=kbt.lobby_loadout,distance=..0.12] run function kbt:routes/lobby/buttons/create
+execute positioned -995.35 129.65 1002.0 unless entity @e[type=minecraft:pufferfish,tag=kbt.lobby_loadout,distance=..0.12] run function kbt:routes/lobby/buttons/create
+execute positioned -996 129.35 1001 as @e[type=minecraft:armor_stand,tag=kbt.lobby_loadout,distance=..0.1] run data modify entity @s CustomName set value '{"text":"","bold":true,"extra":[{"text":"[","color":"#007A2F"},{"text":"L","color":"#0B8D28"},{"text":"o","color":"#169F22"},{"text":"d","color":"#21B21B"},{"text":"e","color":"#2CC515"},{"text":"o","color":"#37D80E"},{"text":"u","color":"#42EB07"},{"text":"t","color":"#4DFF00"},{"text":"]","color":"#4DFF00"}]}'

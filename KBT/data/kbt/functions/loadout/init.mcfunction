@@ -1,5 +1,7 @@
 scoreboard objectives add kbt.loadout trigger
 scoreboard objectives add kbt.edit dummy
+scoreboard objectives add kbt.el_edit dummy
+scoreboard objectives add kbt.el_menu trigger
 scoreboard objectives add kbt.lo_rename dummy
 execute unless data storage kbt:loadouts slots.slot1.name run data modify storage kbt:loadouts slots.slot1.name set value "Loadout 1"
 execute unless data storage kbt:loadouts slots.slot2.name run data modify storage kbt:loadouts slots.slot2.name set value "Loadout 2"
