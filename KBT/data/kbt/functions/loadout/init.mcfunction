@@ -9,5 +9,6 @@ execute unless data storage kbt:loadouts slots.slot3.name run data modify storag
 execute in minecraft:the_nether run forceload add 1004 -1007
 execute unless score #loadout kbt.settings matches 0..3 run scoreboard players set #loadout kbt.settings 0
 execute unless score #reverse_pickaxe kbt.settings matches 0..1 run scoreboard players set #reverse_pickaxe kbt.settings 0
+execute unless score #reverse_savestate kbt.settings matches 0..1 run scoreboard players set #reverse_savestate kbt.settings 0
 execute unless score #savestate_tool kbt.settings matches 0..1 run scoreboard players set #savestate_tool kbt.settings 0
 scoreboard players enable @a kbt.loadout

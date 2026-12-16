@@ -14,7 +14,8 @@ execute if score #savestate_tool kbt.settings matches 1 as @e[type=minecraft:ite
 execute unless score #savestate_tool kbt.settings matches 1 as @e[type=minecraft:item,distance=..8,nbt={Item:{id:"minecraft:netherite_axe"}}] run function kbt:savestate/return_axe
 execute if score #savestate_tool kbt.settings matches 1 as @e[type=minecraft:item,distance=..8,nbt={Item:{id:"minecraft:netherite_shovel"}}] run function kbt:savestate/return_axe
 scoreboard players set #ss_restore kbt.settings 0
-execute if predicate kbt:is_sneaking run scoreboard players set #ss_restore kbt.settings 1
+execute unless score #reverse_savestate kbt.settings matches 1 if predicate kbt:is_sneaking run scoreboard players set #ss_restore kbt.settings 1
+execute if score #reverse_savestate kbt.settings matches 1 unless predicate kbt:is_sneaking run scoreboard players set #ss_restore kbt.settings 1
 execute if score #ss_returned kbt.settings matches 1 if score #ss_archive_job kbt.settings matches 1.. run tellraw @s {"text":"Wait for the current savestate transfer to finish.","color":"yellow"}
 execute if score #ss_returned kbt.settings matches 1 unless score #ss_archive_job kbt.settings matches 1.. if score #ss_restore kbt.settings matches 0 run function kbt:savestate/save
 execute if score #ss_returned kbt.settings matches 1 unless score #ss_archive_job kbt.settings matches 1.. if score #ss_restore kbt.settings matches 1 run function kbt:savestate/validate_restore
