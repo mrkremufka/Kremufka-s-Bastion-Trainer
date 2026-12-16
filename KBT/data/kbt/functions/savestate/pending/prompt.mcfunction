@@ -1,0 +1,2 @@
+scoreboard players enable @s kbt.ss_save
+tellraw @s [{"text":"Savestate created. It is not saved to Save Start yet. ","color":"aqua"},{"text":"[Save] ","color":"green","bold":true,"clickEvent":{"action":"run_command","value":"/trigger kbt.ss_save set 1"}},{"text":"[Discard]","color":"red","clickEvent":{"action":"run_command","value":"/trigger kbt.ss_save set 2"}},{"text":" New captures replace this temporary savestate.","color":"gray"}]

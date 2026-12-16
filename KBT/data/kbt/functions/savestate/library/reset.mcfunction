@@ -4,3 +4,5 @@ data modify storage kbt:savestate_library free set value [1,2,3,4,5,6,7,8,9,10,1
 scoreboard players reset * kbt.ss_select
 scoreboard players reset * kbt.ss_rename
 scoreboard players reset * kbt.ss_page
+data remove storage kbt:savestate_library unsaved
+tag @a remove kbt.ss_unsaved

@@ -11,4 +11,5 @@ tellraw @s [{"text":"Cyan particles: ","color":"aqua"},{"text":"Follow Point (Na
 tellraw @s [{"text":"White particles: ","color":"white"},{"text":"Finish","color":"white"}]
 tellraw @s {"text":"Throw Gold: target cells sharing a face form one area Hit any X in an area to complete it; each separate area needs its own throw","color":"gray"}
 tellraw @s {"text":"Complete all Forced tasks in the current stage before entering its Checkpoint or Finish Completed task markers disappear","color":"gray"}
+tellraw @s {"text":"If youre learning a new route do it slowly, so you dont miss a step or do it in the wrong order, every action has a highlight or a chat message so never do anything extra yourself, also if checkpoint stays underneath you make sure you stay on it, only move following the follow points or another checkpoint. There is always a sound when message is chat appears unless you turn it off","color":"gray"}
 playsound minecraft:block.wooden_button.click_on master @s ~ ~ ~ 0.5 1

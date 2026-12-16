@@ -18,4 +18,8 @@ execute if score #savestate_tool kbt.settings matches 1 as @a[scores={kbt.sh_dia
 execute unless score #savestate_tool kbt.settings matches 1 as @a[scores={kbt.sa_nether=1..}] at @s run function kbt:savestate/input
 execute if score #savestate_tool kbt.settings matches 1 as @a[scores={kbt.sh_nether=1..}] at @s run function kbt:savestate/input
 function kbt:savestate/library/tick
+execute as @a[scores={kbt.ss_save=1..}] in minecraft:the_nether run function kbt:savestate/pending/input
+execute unless score #ss_archive_job kbt.settings matches 1.. if data storage kbt:savestate_library unsaved unless entity @a[tag=kbt.ss_unsaved] run data remove storage kbt:savestate_library unsaved
+execute unless data storage kbt:savestate_library unsaved run tag @a remove kbt.ss_unsaved
+scoreboard players enable @a[tag=kbt.ss_unsaved] kbt.ss_save
 function kbt:savestate/reset_drops

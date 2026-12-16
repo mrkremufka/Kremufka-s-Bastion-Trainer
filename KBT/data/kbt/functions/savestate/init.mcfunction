@@ -14,6 +14,9 @@ execute in minecraft:the_nether run function kbt:savestate/cancel
 data remove storage kbt:savestate current
 data remove storage kbt:savestate draft
 scoreboard objectives add kbt.ss_menu trigger
+scoreboard objectives add kbt.ss_save trigger
+data remove storage kbt:savestate_library unsaved
+tag @a remove kbt.ss_unsaved
 scoreboard objectives add kbt.ss_select dummy
 scoreboard objectives add kbt.ss_rename dummy
 scoreboard objectives add kbt.ss_cd dummy
