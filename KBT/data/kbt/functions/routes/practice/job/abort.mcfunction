@@ -5,6 +5,7 @@ scoreboard players set #rp_finishing kbt.settings 0
 execute as @a[tag=kbt.rp_owner] run function kbt:routes/practice/job/restore_mode
 function kbt:movement/playlist/cancel
 function kbt:movement/specific/loop/cancel
+function kbt:misc/gold/cancel
 execute if data storage kbt:route_setup edit_generation{queued:1b} if entity @s[tag=kbt.rp_generation] run function kbt:routes/creator/generation/cancel
 tag @s remove kbt.rp_generation
 execute if score #rp_fast_job kbt.settings matches 1 as @a[tag=kbt.rp_owner] run function kbt:routes/practice/job/fast_return

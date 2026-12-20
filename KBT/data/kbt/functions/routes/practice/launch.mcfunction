@@ -1,7 +1,9 @@
 data modify storage kbt:route_practice route set from storage kbt:route_practice job_record
+execute if data storage kbt:route_practice route{gold_backup:1b} run tellraw @s [{"text":"Backup: ","color":"gold"},{"storage":"kbt:route_practice","nbt":"route.name","color":"yellow"}]
 scoreboard players set #ph_loop kbt.settings 0
 scoreboard players set #rp_navigation kbt.settings 0
 function kbt:routes/settings/capture_mode
+execute if data storage kbt:route_practice route{gold_backup:1b} store result score #rp_run_mode kbt.settings run data get storage kbt:route_practice route.gold_mode
 scoreboard players set #rp_run_warp kbt.settings 0
 execute unless data storage kbt:route_practice route{mode:"movement"} if score #fake_warp kbt.settings matches 1..3 run scoreboard players operation #rp_run_warp kbt.settings = #fake_warp kbt.settings
 difficulty easy

@@ -16,3 +16,4 @@ execute if score #rt_phase_summary kbt.settings matches 1 if score #ph_summary_n
 execute if entity @s[tag=kbt.mv_playlist] if score #mv_playlist kbt.settings matches 1 run function kbt:movement/playlist/completed
 execute if entity @s[tag=kbt.sj_practice] unless score #sj_repeat kbt.settings matches 1 run function kbt:movement/specific/loop/cancel
 execute if score #sj_repeat kbt.settings matches 1 run function kbt:movement/specific/loop/repeat
+execute if entity @s[tag=kbt.gb_session] if data storage kbt:route_practice route{gold_backup:1b} run function kbt:misc/gold/completed

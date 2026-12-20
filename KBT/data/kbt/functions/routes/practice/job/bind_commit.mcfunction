@@ -5,6 +5,7 @@ scoreboard players set #rp_layout_revision kbt.settings 0
 execute if data storage kbt:route_practice job_record.layout.revision store result score #rp_layout_revision kbt.settings run data get storage kbt:route_practice job_record.layout.revision
 scoreboard players add #rp_layout_revision kbt.settings 1
 data modify storage kbt:route_runtime write_record.layout set value {mode:"snapshot",schema:1,bank:0,entities:0b}
+data modify storage kbt:route_runtime write_record.layout.snapshot_z set from storage kbt:route_practice snapshot_pos[2]
 execute if data storage kbt:route_practice job_record.layout{chunkborders_fixed:1b} run data modify storage kbt:route_runtime write_record.layout.chunkborders_fixed set value 1b
 execute if data storage kbt:route_practice chunkborders_pending run data modify storage kbt:route_runtime write_record.layout.chunkborders_fixed set value 1b
 execute if data storage kbt:route_runtime write_record.mobs run data modify storage kbt:route_runtime write_record.layout.entities set value 1b

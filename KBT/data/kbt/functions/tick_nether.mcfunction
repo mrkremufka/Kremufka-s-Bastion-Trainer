@@ -6,6 +6,7 @@ function kbt:debug/glow/tick
 function kbt:debug/info/tick
 function kbt:practice/movement/selector/tick
 function kbt:misc/selector/tick
+function kbt:misc/gold/tick
 function kbt:misc/gold/buttons/tick
 function kbt:movement/specific/tick
 function kbt:movement/playlists/ui/tick
