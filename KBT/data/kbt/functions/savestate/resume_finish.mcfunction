@@ -1,3 +1,4 @@
+difficulty easy
 effect clear @s[tag=kbt.ss_fire_protection] minecraft:fire_resistance
 tag @s remove kbt.ss_fire_protection
 scoreboard players set #ss_action kbt.settings 2

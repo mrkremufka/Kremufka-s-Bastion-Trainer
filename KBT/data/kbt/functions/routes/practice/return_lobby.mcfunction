@@ -1,3 +1,4 @@
+difficulty easy
 function kbt:movement/playlist/cancel
 execute if score @s kbt.ri_sort matches 1 run function kbt:routes/practice/inv/sort/cancel_silent
 function kbt:routes/practice/stop

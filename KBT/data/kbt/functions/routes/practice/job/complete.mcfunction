@@ -1,6 +1,7 @@
 scoreboard players set #rp_finishing kbt.settings 0
 title @s actionbar {"text":""}
 scoreboard players operation #rp_completed_job kbt.settings = #rp_job kbt.settings
+execute if score #rp_completed_job kbt.settings matches 2 run difficulty easy
 scoreboard players set #rp_job kbt.settings 0
 scoreboard players set #rp_in_place kbt.settings 0
 execute if score #rp_completed_job kbt.settings matches 2 run function kbt:arena/clear_ground_items

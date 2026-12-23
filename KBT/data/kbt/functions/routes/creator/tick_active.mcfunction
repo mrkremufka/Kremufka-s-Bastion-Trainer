@@ -100,5 +100,7 @@ execute as @a[scores={kbt.creator=1,kbt.rc_use=1..,kbt.rc_cd=0},nbt={SelectedIte
 execute as @a[scores={kbt.creator=1,kbt.rc_carrot=1..,kbt.rc_cd=0},nbt={SelectedItem:{id:"minecraft:carrot_on_a_stick",tag:{kbtRouteWand:1b}}}] run function kbt:routes/creator/use_held
 execute as @a[scores={kbt.creator=1,kbt.rc_info=1}] run function kbt:routes/creator/info/open
 execute as @a[scores={kbt.creator=1,kbt.rc_info=2}] run function kbt:routes/creator/info/apply
+execute as @a[scores={kbt.creator=1,kbt.rc_info=3}] run function kbt:routes/creator/showcase/open
+execute as @a[scores={kbt.creator=1,kbt.rc_info=4}] run function kbt:routes/creator/showcase/apply
 scoreboard players set @a kbt.rc_info 0
 scoreboard players enable @a[scores={kbt.creator=1}] kbt.rc_info

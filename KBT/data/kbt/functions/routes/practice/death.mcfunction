@@ -1,3 +1,4 @@
+difficulty easy
 tag @s add kbt.rp_respawn
 tag @s add kbt.rp_phase_respawn
 function kbt:movement/playlist/cancel

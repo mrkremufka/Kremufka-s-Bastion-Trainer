@@ -17,6 +17,7 @@ execute if score @s kbt.gb_bastion matches 1 unless data storage kbt:gold_backup
 execute if score @s kbt.gb_bastion matches 3 unless data storage kbt:gold_backups stables[0] run scoreboard players set #gb_pick_ok kbt.settings 0
 execute if score @s kbt.gb_bastion matches 1 if score @s kbt.gb_pick matches 3..4 run scoreboard players set #gb_pick_ok kbt.settings 0
 execute if score @s kbt.gb_bastion matches 3 if score @s kbt.gb_pick matches 2..4 run scoreboard players set #gb_pick_ok kbt.settings 0
+execute if score @s kbt.gb_mode matches 1 unless score @s kbt.gb_pick matches 5 run scoreboard players set #gb_pick_ok kbt.settings 0
 execute unless score #gb_pick_ok kbt.settings matches 1 run tellraw @s {"text":"Backup menu expired or copying/editing is active. Open Backup Practice again.","color":"yellow"}
 execute if score #gb_pick_ok kbt.settings matches 1 run function kbt:misc/gold/pick_valid
 scoreboard players set @s kbt.gb_pick 0

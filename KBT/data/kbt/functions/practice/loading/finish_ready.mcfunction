@@ -1,3 +1,4 @@
+difficulty easy
 schedule clear kbt:practice/loading/tick
 function kbt:practice/scenario/capture_settings
 data modify storage kbt:general_practice menu set from storage kbt:general_practice settings

@@ -51,6 +51,49 @@ public class ArchiveBridgeBackups {
         return buffer.toByteArray();
     }
     public static void main(String[] args) throws Exception {
+        if(args[0].equals("--verify-combined-backups")) {
+            for(int i=1;i<args.length;i++) {
+                var archive=load(Path.of(args[i]));
+                for(var entry:map(archive).entrySet()) {
+                    var positions=new HashSet<String>(); int backups=0;
+                    for(var route:((ListTag)entry.getValue().value).values) {
+                        int routeGold=0;
+                        for(var stage:((ListTag)map(route).get("stages").value).values) for(var element:((ListTag)map(stage).get("elements").value).values) {
+                            var e=map(element);
+                            if(!Objects.equals(e.get("type").value,4) || e.get("initial_block")==null || !e.get("initial_block").value.equals("minecraft:gold_block")) continue;
+                            var p=(ListTag)e.get("block_pos").value;
+                            int x=(Integer)p.values.get(0).value,y=(Integer)p.values.get(1).value,z=(Integer)p.values.get(2).value;
+                            if(x < -64 || x > 63 || y < 0 || y > 127 || z < -64 || z > 63) throw new IOException("Gold target outside arena");
+                            positions.add(x+","+y+","+z); routeGold++;
+                        }
+                        if(routeGold==0) throw new IOException("Backup has no gold targets"); backups++;
+                    }
+                    System.out.println("Verified "+entry.getKey()+": "+backups+" backups, "+positions.size()+" unique gold blocks in one arena.");
+                }
+            } return;
+        }
+        if(args[0].equals("--summarize-backups")) {
+            var archive=load(Path.of(args[1]));
+            for(var entry:map(archive).entrySet()) for(var r:((ListTag)entry.getValue().value).values) {
+                var m=map(r); var recipe=m.get("recipe");
+                int gold=0;
+                for(var stage:((ListTag)m.get("stages").value).values) for(var e:((ListTag)map(stage).get("elements").value).values) {
+                    var block=map(e).get("initial_block"); if(block!=null && block.value.equals("minecraft:gold_block")) gold++;
+                }
+                System.out.println(entry.getKey()+" / "+m.get("name").value+" / gold tasks="+gold+" / recipe="+recipe);
+            } return;
+        }
+        if(args[0].equals("--compile-showcase")) {
+            var urls=new TreeSet<String>(); collectShowcases(load(Path.of(args[1])),urls);
+            var output=new StringBuilder("# Canonical JSON for legacy plain-URL metadata. New links use showcase_json.\n");
+            for(String url:urls) {
+                var uri=new java.net.URI(url);
+                if(!Set.of("https","http").contains(uri.getScheme()) || uri.getHost()==null) continue;
+                String json="{\"text\":\" [Showcase]\",\"color\":\"aqua\",\"clickEvent\":{\"action\":\"open_url\",\"value\":"+quote(url)+"}}";
+                output.append("execute if data storage kbt:route_showcase input{showcase:"+quote(url)+"} run data modify storage kbt:route_showcase row set value "+quote(json)+"\n");
+            }
+            Files.writeString(Path.of(args[2]),output.toString()); System.out.println("Compiled legacy showcase links: "+urls.size()); return;
+        }
         if(args[0].equals("--prepare-route-batch")) { prepareRouteBatch(Path.of(args[1]),Path.of(args[2]),Path.of(args[3])); return; }
         if(args[0].equals("--inspect-files")) {
             try(var paths=Files.list(Path.of(args[1]))) { for(var p:paths.filter(p->p.toString().endsWith(".nbt")).sorted().toList()) {
@@ -109,6 +152,21 @@ public class ArchiveBridgeBackups {
         if(!Arrays.equals(payload(new Tag(9,new ListTag(10,expected))),payload(new Tag(9,remaining)))) throw new IOException("Unrelated routes changed");
         if(!Arrays.equals(payload(new Tag(9,new ListTag(10,new ArrayList<>(selected)))),payload(map(checkContents.get("gold_backups")).get("bridge")))) throw new IOException("Archived routes changed");
         System.out.println("Verified: four backups archived; custom ID 23 retained.");
+    }
+    static String quote(String s) {
+        var result=new StringBuilder("\"");
+        for(char c:s.toCharArray()) switch(c) {
+            case '"' -> result.append("\\\""); case '\\' -> result.append("\\\\");
+            case '\n' -> result.append("\\n"); case '\r' -> result.append("\\r"); case '\t' -> result.append("\\t");
+            default -> { if(c<32) result.append(String.format("\\u%04x",(int)c)); else result.append(c); }
+        }
+        return result.append('"').toString();
+    }
+    static void collectShowcases(Tag t,Set<String> urls) {
+        if(t.type==10) {
+            var value=map(t).get("showcase"); if(value!=null && value.type==8) urls.add((String)value.value);
+            for(var c:map(t).values()) collectShowcases(c,urls);
+        } else if(t.type==9) for(var c:((ListTag)t.value).values) collectShowcases(c,urls);
     }
     static Tag findPayload(Tag t) {
         if(t.type==10) {

@@ -8,7 +8,7 @@ execute if score #rp_import kbt.settings matches 1 if score #rp_request kbt.sett
 execute if score #rp_request kbt.settings matches 1 if data storage kbt:route_practice candidate{source:0} run scoreboard players set #rp_allowed kbt.settings 0
 execute if data storage kbt:route_practice candidate{source:1} unless data storage kbt:route_practice candidate{gold_backup:1b} unless score #rp_id kbt.settings matches 1..90000 run scoreboard players set #rp_allowed kbt.settings 0
 execute if data storage kbt:route_practice candidate{source:1} unless data storage kbt:route_practice candidate{gold_backup:1b} unless data storage kbt:route_practice candidate{mode:"movement"} if score #rp_id kbt.settings matches 80001.. run scoreboard players set #rp_allowed kbt.settings 0
-execute if data storage kbt:route_practice candidate{gold_backup:1b} unless score #rp_id kbt.settings matches 2000001..2000010 run scoreboard players set #rp_allowed kbt.settings 0
+execute if data storage kbt:route_practice candidate{gold_backup:1b} unless score #rp_id kbt.settings matches 2000001..2000014 run scoreboard players set #rp_allowed kbt.settings 0
 execute if data storage kbt:route_practice candidate{gold_backup:1b} unless score #rp_request kbt.settings matches 2 run scoreboard players set #rp_allowed kbt.settings 0
 execute store result score #rp_type kbt.settings run data get storage kbt:route_practice candidate.bastion
 execute if score #rp_request kbt.settings matches 2 if data storage kbt:route_practice candidate{source:1} unless score #rp_import kbt.settings matches 1 unless data storage kbt:route_practice candidate.layout{mode:"snapshot",schema:1} run function kbt:routes/practice/prepare_first_play

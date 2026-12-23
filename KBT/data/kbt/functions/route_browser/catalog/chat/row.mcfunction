@@ -4,6 +4,7 @@ function kbt:route_browser/catalog/favorites/check
 data modify storage kbt:route_browser chat_star set value "☆"
 execute if score #rb_fav_found kbt.settings matches 1 run data modify storage kbt:route_browser chat_star set value "★"
 execute store result score #rb_chat_id kbt.settings run data get storage kbt:route_browser chat_queue[0].id
+function kbt:route_browser/catalog/showcase/prepare
 execute if score #rb_chat_budget kbt.settings matches 10 run function kbt:route_browser/catalog/chat/slot_1
 execute if score #rb_chat_budget kbt.settings matches 9 run function kbt:route_browser/catalog/chat/slot_2
 execute if score #rb_chat_budget kbt.settings matches 8 run function kbt:route_browser/catalog/chat/slot_3

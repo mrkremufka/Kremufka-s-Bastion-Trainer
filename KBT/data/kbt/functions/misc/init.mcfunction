@@ -3,6 +3,7 @@
 scoreboard objectives add kbt.gb_pick trigger
 scoreboard objectives add kbt.gb_bastion dummy
 scoreboard objectives add kbt.gb_mode dummy
+scoreboard objectives add kbt.gb_picked minecraft.picked_up:minecraft.gold_block
 execute unless score #misc_bastion kbt.settings matches 0..3 run scoreboard players set #misc_bastion kbt.settings 0
 execute store result storage kbt:misc bastion int 1 run scoreboard players get #misc_bastion kbt.settings
 function kbt:misc/selector/create

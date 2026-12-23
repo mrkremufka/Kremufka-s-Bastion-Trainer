@@ -1,5 +1,5 @@
 data modify storage kbt:route_practice route set from storage kbt:route_practice job_record
-execute if data storage kbt:route_practice route{gold_backup:1b} run tellraw @s [{"text":"Backup: ","color":"gold"},{"storage":"kbt:route_practice","nbt":"route.name","color":"yellow"}]
+execute if data storage kbt:route_practice route{gold_backup:1b} unless data storage kbt:route_practice route{practice_all:1b} run tellraw @s [{"text":"Backup: ","color":"gold"},{"storage":"kbt:route_practice","nbt":"route.name","color":"yellow"}]
 scoreboard players set #ph_loop kbt.settings 0
 scoreboard players set #rp_navigation kbt.settings 0
 function kbt:routes/settings/capture_mode

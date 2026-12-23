@@ -1,3 +1,4 @@
+execute if score #rp_request kbt.settings matches 2 run difficulty easy
 execute if score #ss_wait kbt.settings matches 1 in minecraft:the_nether run function kbt:savestate/cancel
 execute if score @s kbt.ri_sort matches 1 run function kbt:routes/practice/inv/sort/cancel_silent
 execute if score #gp_loading kbt.settings matches 1.. run function kbt:practice/loading/cancel

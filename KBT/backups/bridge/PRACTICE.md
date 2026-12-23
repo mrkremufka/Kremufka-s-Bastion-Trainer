@@ -8,6 +8,10 @@ Run `/reload` after updating the datapack. The command block opens the menu for 
 
 The menu reads the Misc Practice bastion and Learning/Practice selectors. Bridge provides Bank, 3 on right side, Super deep 2 blocks, Rred's backups, and All. Housing provides 5 block dig, 1 block left rampart, 4 back, and All. All shuffles the selected bastion's backups once and starts the next after each completion. Returning to the lobby, stopping, death, or a failed layout copy cancels the session. Restarting the current backup retains the remaining queue and selected mode. Changing selectors invalidates an already-open menu.
 
+These individual/All selections now apply to Learning only. Practice offers one combined attempt for the selected bastion: it merges all mandatory gold-break targets, deduplicates block coordinates, materializes those gold blocks in one arena, and finishes automatically only when all targets have been mined and the player has picked up at least that many gold-block items. It does not reload or teleport between backup locations. The merged gold counts are Bridge 12, Housing 5, Treasure 2, Stables 2. The Housing records share one target, counted once.
+
+Practice uses private runtime identities 2000011 (Bridge), 2000012 (Housing), 2000013 (Treasure), 2000014 (Stables), with snapshots sourced from existing archived records. The lobby function starts Practice directly from the selected bastion, without a chat menu or instructional chat messages. Learning retains its menu. Restarting restores the one combined scenario and resets pickup progress. Completion does not depend on retaining the Learning queue/session tag, so it also works after death and retry.
+
 Treasure provides Right rampart, Left rampart and All. Stables provides Good gap blocks and All. All uses only the selected bastion's backups, including the single-entry Stables pool.
 
 Learning shows recorded route particles. Practice hides route particles and the target locator. Their PB definitions include the mode so results remain separate.

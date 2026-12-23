@@ -2,7 +2,7 @@ $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path -Parent $PSScriptRoot
 $functionRoot = Join-Path $projectRoot 'data/kbt/functions'
 $goldRoot = Join-Path $functionRoot 'misc/gold'
-$checkedFiles = @(Get-ChildItem -LiteralPath $goldRoot -Filter '*.mcfunction')
+$checkedFiles = @(Get-ChildItem -LiteralPath $goldRoot -Recurse -Filter '*.mcfunction')
 $checkedFiles += @(Get-ChildItem -LiteralPath (Join-Path $functionRoot 'routes/practice') -Recurse -Filter '*.mcfunction')
 $checkedFiles += Get-Item -LiteralPath (Join-Path $functionRoot 'misc/init.mcfunction')
 $checkedFiles += Get-Item -LiteralPath (Join-Path $functionRoot 'routes/identity/build.mcfunction')
@@ -59,3 +59,16 @@ foreach ($sourceId in 22,24,25,26) {
     }
 }
 Write-Output "PASS: $($checkedFiles.Count) files checked; function references, chat JSON, five menu actions, four unique random draws and snapshot metadata."
+$practiceMenu = @($menu -split "`n" | Where-Object { $_ -match '^execute if score #gb_mode kbt.settings matches 1 run tellraw.*trigger kbt.gb_pick set 5' })
+if ($practiceMenu.Count -ne 0) { throw 'Practice must start directly without a chat button' }
+$selectText = Get-Content -LiteralPath (Join-Path $goldRoot 'select.mcfunction') -Raw
+if (-not $selectText.Contains('if score #gb_mode kbt.settings matches 1 run function kbt:misc/gold/start_practice')) { throw 'Missing direct Practice start' }
+foreach ($menuLine in ($menu -split "`n" | Where-Object { $_ -match 'run tellraw @s \[.*trigger kbt.gb_pick' })) {
+    if (-not $menuLine.Contains('#gb_mode kbt.settings matches 0')) { throw 'Individual/sequence selections must be Learning only' }
+}
+foreach ($runtimeId in 2000011..2000014) {
+    if (-not $pickText.Contains("append value $runtimeId")) { throw "Missing combined Practice identity $runtimeId" }
+}
+$gate = Get-Content -LiteralPath (Join-Path $goldRoot 'all/check.mcfunction') -Raw
+if (-not $gate.Contains('#rp_remaining kbt.settings matches 0') -or -not $gate.Contains('kbt.gb_picked >= #gb_gold_total')) { throw 'Practice completion must require mining and pickup' }
+Write-Output 'PASS: Practice combines all backups in one arena; Learning keeps individual/All choices; completion requires both mined targets and picked-up gold.'

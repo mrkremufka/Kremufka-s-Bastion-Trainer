@@ -1,3 +1,4 @@
+difficulty easy
 execute if score #ss_wait kbt.settings matches 1 in minecraft:the_nether run function kbt:savestate/cancel
 tag @s remove kbt.gp_respawn
 execute if score #gp_loading kbt.settings matches 1.. run function kbt:practice/loading/cancel

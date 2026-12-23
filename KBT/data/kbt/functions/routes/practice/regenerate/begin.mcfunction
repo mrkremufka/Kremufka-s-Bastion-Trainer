@@ -1,3 +1,4 @@
+difficulty easy
 data modify storage kbt:route_practice regeneration set value {active:1b}
 scoreboard players set #rp_active kbt.settings 0
 scoreboard players set @s kbt.run 0

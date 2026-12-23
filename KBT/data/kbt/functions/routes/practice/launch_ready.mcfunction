@@ -1,3 +1,4 @@
+difficulty easy
 data modify storage kbt:route_practice stages set from storage kbt:route_practice route.stages
 scoreboard players set #rp_stage kbt.settings 0
 scoreboard players set #rp_phase kbt.settings 1
@@ -28,6 +29,7 @@ execute store result score #run_type kbt.settings run data get storage kbt:route
 scoreboard players operation #arena_type kbt.settings = #run_type kbt.settings
 scoreboard players set #arena_ready kbt.settings 1
 function kbt:routes/practice/phase/capture
+execute if data storage kbt:route_practice route{practice_all:1b} run function kbt:misc/gold/all/arm
 function kbt:routes/practice/stage/begin
 execute if score #rp_active kbt.settings matches 1 run function kbt:routes/practice/hooks/start
 execute if score #rp_active kbt.settings matches 1 if entity @s[tag=kbt.sj_practice] run function kbt:movement/specific/loop/menu

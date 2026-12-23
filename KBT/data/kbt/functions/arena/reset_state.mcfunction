@@ -1,3 +1,4 @@
+difficulty easy
 data remove storage kbt:share arena
 function kbt:fortpie/clear
 function kbt:debug/info/reset
