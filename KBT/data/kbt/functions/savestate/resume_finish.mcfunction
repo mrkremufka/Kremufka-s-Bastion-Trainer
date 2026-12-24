@@ -3,6 +3,7 @@ effect clear @s[tag=kbt.ss_fire_protection] minecraft:fire_resistance
 tag @s remove kbt.ss_fire_protection
 scoreboard players set #ss_action kbt.settings 2
 function kbt:savestate/entities
+function kbt:debug/initialize
 scoreboard players set #ss_wait kbt.settings 0
 tag @s remove kbt.ss_waiting
 gamemode survival @s

@@ -1,6 +1,22 @@
-Source: `KBT v0.9/generated/minecraft/structures`, 23 KBT exports. Destination: Kremufka's Bastion Trainer, whose datapack is linked to this project.
+Current source: `MCSRRanked-Windows-1.16.1-All/.minecraft/saves/Kremufka's Bastion Trainer/generated/minecraft/structures`. The user confirmed this folder. Current queue: 31 KBT exports, comprising 23 routes and 8 Movement Trials. The source world's datapack is linked to this project; separate world copies are not automatically updated.
+
+Refresh the queue explicitly after adding files:
+
+```powershell
+java tools/ArchiveBridgeBackups.java --refresh-route-batch '<source structures folder>' '<world>/data/command_storage_kbt.dat' .
+```
+
+Refresh includes all distinct export identities from the chosen folder, so the existing in-game importer can compare/update previously imported entries as well as install new ones. The generated plan key identifies queue contents; count, dispatch and completion text are dynamic. Preparing the files does not modify world storage or enable autostart. Current direct-import validation: 29 exact NBT round trips and 1727 parsed values. Two files retain the booth loader. The previous 23-file manifest is retained under `backups/route-batch-previous-23`.
+
+Historical notes about the initial 23-file batch follow.
 
 Automatic execution is disabled at the user's request. The batch init and tick hooks have been removed from the datapack's load/tick functions. All batch functions, structures and saved progress remain available for future development. The workflow below describes the implementation while those hooks were enabled.
+
+Manual forced import: `/function kbt:share/batch/force`. This explicitly resets the cursor to the first file and starts its own scheduled worker; it does not restore automatic load/tick hooks. It refuses to interrupt ongoing practice, generation, copying or imports. Once idle, it waits for an eligible player in a Nether lobby. It stops on completion or error and uses the existing importer to resolve duplicate share identities. This entry point exists in the project only; it is not deployed to KBT v0.9.
+
+Performance update: the manual worker polls each tick instead of once per second. Compact payloads are passed directly into the existing validator/importer, preserving the generation and snapshot-binding pipeline. The current batch uses 21 direct payloads; the full snapshot and one compact file containing control characters retain their structure-loading paths. Files that cannot safely be represented in function commands always fall back to the original loader. Copy budgets and chunk-readiness checks remain unchanged. Failed eligibility checks back off for one second to avoid chat/CPU spam while waiting for an idle player.
+
+`optimization.tsv` records each file's path and command count. `CheckBatchSnbt.java` uses Minecraft 1.16.1's own SNBT parser and binary NBT reader to assemble the generated commands and compare each direct payload with its source. All 21 payloads were exactly equal, including numeric types and metadata; all 1557 generated NBT values parsed successfully. End-to-end wall-clock performance still needs an in-game measurement.
 
 `manifest.tsv` records source filenames, route names, duplicate checks and snapshot types. Files were copied byte for byte to `data/kbt/structures/batch_routes`. Existing share identities were checked before preparing the queue; none matched. Some route names already exist with different share identities; they remain separate entries. Source files are untouched.
 

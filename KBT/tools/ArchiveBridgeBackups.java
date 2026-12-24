@@ -51,6 +51,22 @@ public class ArchiveBridgeBackups {
         return buffer.toByteArray();
     }
     public static void main(String[] args) throws Exception {
+        if(args[0].equals("--optimize-route-batch")) { optimizeRouteBatch(Path.of(args[1])); return; }
+        if(args[0].equals("--structure-bounds")) {
+            for(int i=1;i<args.length;i++) {
+                var root=map(load(Path.of(args[i]))); var palette=(ListTag)root.get("palette").value;
+                int[] min={9999,9999,9999},max={-9999,-9999,-9999}; int outside=0;
+                for(var b:((ListTag)root.get("blocks").value).values) {
+                    var block=map(b); int state=(Integer)block.get("state").value;
+                    String name=(String)map(palette.values.get(state)).get("Name").value;
+                    if(Set.of("minecraft:air","minecraft:structure_void").contains(name)) continue;
+                    var pos=(ListTag)block.get("pos").value; int[] p=new int[3];
+                    for(int j=0;j<3;j++) { p[j]=(Integer)pos.values.get(j).value; min[j]=Math.min(min[j],p[j]); max[j]=Math.max(max[j],p[j]); }
+                    if(p[0]>15 || p[1]>31 || p[2]>15) outside++;
+                }
+                System.out.println(args[i]+" size="+root.get("size")+" solid bounds="+Arrays.toString(min)+".."+Arrays.toString(max)+" outside old clear="+outside);
+            } return;
+        }
         if(args[0].equals("--verify-combined-backups")) {
             for(int i=1;i<args.length;i++) {
                 var archive=load(Path.of(args[i]));
@@ -94,7 +110,7 @@ public class ArchiveBridgeBackups {
             }
             Files.writeString(Path.of(args[2]),output.toString()); System.out.println("Compiled legacy showcase links: "+urls.size()); return;
         }
-        if(args[0].equals("--prepare-route-batch")) { prepareRouteBatch(Path.of(args[1]),Path.of(args[2]),Path.of(args[3])); return; }
+        if(args[0].equals("--prepare-route-batch") || args[0].equals("--refresh-route-batch")) { prepareRouteBatch(Path.of(args[1]),Path.of(args[2]),Path.of(args[3]),args[0].equals("--refresh-route-batch")); return; }
         if(args[0].equals("--inspect-files")) {
             try(var paths=Files.list(Path.of(args[1]))) { for(var p:paths.filter(p->p.toString().endsWith(".nbt")).sorted().toList()) {
                 var root=load(p); System.out.println("FILE "+p.getFileName()+" SIZE "+map(root).get("size")+" KEYS "+map(root).keySet()); inspectPayload(root);
@@ -153,6 +169,74 @@ public class ArchiveBridgeBackups {
         if(!Arrays.equals(payload(new Tag(9,new ListTag(10,new ArrayList<>(selected)))),payload(map(checkContents.get("gold_backups")).get("bridge")))) throw new IOException("Archived routes changed");
         System.out.println("Verified: four backups archived; custom ID 23 retained.");
     }
+    static String snbt(Tag t) {
+        return switch(t.type) {
+            case 1 -> t.value+"b"; case 2 -> t.value+"s"; case 3 -> t.value.toString();
+            case 4 -> t.value+"L"; case 5 -> t.value+"f"; case 6 -> t.value+"d";
+            case 8 -> quote((String)t.value);
+            case 9 -> "["+String.join(",",((ListTag)t.value).values.stream().map(ArchiveBridgeBackups::snbt).toList())+"]";
+            case 10 -> "{"+String.join(",",map(t).entrySet().stream().map(e->quote(e.getKey())+":"+snbt(e.getValue())).toList())+"}";
+            case 7 -> { var a=new ArrayList<String>(); for(byte v:(byte[])t.value) a.add(v+"b"); yield "[B;"+String.join(",",a)+"]"; }
+            case 11 -> { var a=new ArrayList<String>(); for(int v:(int[])t.value) a.add(""+v); yield "[I;"+String.join(",",a)+"]"; }
+            case 12 -> { var a=new ArrayList<String>(); for(long v:(long[])t.value) a.add(v+"L"); yield "[L;"+String.join(",",a)+"]"; }
+            default -> throw new IllegalArgumentException("Unsupported SNBT tag "+t.type);
+        };
+    }
+    static boolean commandStringSafe(Tag t) {
+        if(t.type==8) return ((String)t.value).chars().noneMatch(c->c<32);
+        if(t.type==10) return map(t).entrySet().stream().allMatch(e->e.getKey().chars().noneMatch(c->c<32) && commandStringSafe(e.getValue()));
+        if(t.type==9) return ((ListTag)t.value).values.stream().allMatch(ArchiveBridgeBackups::commandStringSafe);
+        return true;
+    }
+    static void emitNbt(List<String> lines,String path,Tag tag) {
+        String encoded=snbt(tag);
+        if(encoded.length()<12000) { lines.add("data modify storage kbt:share "+path+" set value "+encoded); return; }
+        if(tag.type==10) {
+            lines.add("data modify storage kbt:share "+path+" set value {}");
+            for(var e:map(tag).entrySet()) emitNbt(lines,path+"."+quote(e.getKey()),e.getValue());
+        } else if(tag.type==9) {
+            lines.add("data modify storage kbt:share "+path+" set value []");
+            for(var e:((ListTag)tag.value).values) {
+                if(snbt(e).length()<12000) lines.add("data modify storage kbt:share "+path+" append value "+snbt(e));
+                else {
+                    if(e.type!=9 && e.type!=10) throw new IllegalArgumentException("Oversize primitive");
+                    lines.add("data modify storage kbt:share "+path+" append value "+(e.type==10?"{}":"[]"));
+                    emitNbt(lines,path+"[-1]",e);
+                }
+            }
+        } else throw new IllegalArgumentException("Oversize primitive");
+    }
+    static void optimizeRouteBatch(Path project) throws Exception {
+        var functions=project.resolve("data/kbt/functions/share/batch");
+        var flags=new ArrayList<String>(); flags.add("scoreboard players set #batch_needs_booth kbt.settings 0");
+        var report=new StringBuilder("index\tpath\tcommands\n"); int direct=0,booth=0;
+        String countCommand=Files.readString(functions.resolve("count.mcfunction")).trim();
+        int plannedCount=Integer.parseInt(countCommand.substring(countCommand.lastIndexOf(' ')+1));
+        for(int i=0;i<plannedCount;i++) {
+            var root=load(project.resolve("data/kbt/structures/batch_routes/route_"+i+".nbt"));
+            var payload=findPayload(root); if(payload==null) throw new IOException("Missing payload at index "+i);
+            boolean full=map(payload).containsKey("blocks") && ((Number)map(payload).get("blocks").value).intValue()==1;
+            var lines=new ArrayList<String>(); boolean compact=!full && commandStringSafe(payload);
+            if(compact) {
+                lines.add("# Direct compact payload; all fields and NBT numeric types are retained.");
+                lines.add("data remove storage kbt:share blocks_loaded"); lines.add("data remove storage kbt:share blocks_name");
+                try { emitNbt(lines,"payload",payload); }
+                catch(IllegalArgumentException ex) { compact=false; lines.clear(); }
+            }
+            if(compact) { lines.add("function kbt:share/import/check"); direct++; }
+            else {
+                flags.add("execute if score #batch_cursor kbt.settings matches "+i+" run scoreboard players set #batch_needs_booth kbt.settings 1");
+                lines.add("data modify block 1000 231 -1102 name set value \"kbt:batch_routes/route_"+i+"\"");
+                lines.add(full?"function kbt:share/import/blocks/begin":"setblock 1000 232 -1102 minecraft:redstone_block"); booth++;
+            }
+            for(String line:lines) if(line.length()>16000 || line.contains("\n") || line.contains("\r")) throw new IOException("Invalid generated command at "+i);
+            Files.write(functions.resolve("route_"+i+".mcfunction"),lines);
+            report.append(i+"\t"+(compact?"direct":"booth")+"\t"+lines.size()+"\n");
+        }
+        Files.write(functions.resolve("booth_flags.mcfunction"),flags);
+        Files.writeString(project.resolve("backups/route-batch/optimization.tsv"),report.toString());
+        System.out.println("Prepared "+direct+" direct payloads; "+booth+" files retain the booth path. Source NBT files unchanged.");
+    }
     static String quote(String s) {
         var result=new StringBuilder("\"");
         for(char c:s.toCharArray()) switch(c) {
@@ -175,15 +259,16 @@ public class ArchiveBridgeBackups {
         } else if(t.type==9) for(var c:((ListTag)t.value).values) { var p=findPayload(c); if(p!=null) return p; }
         return null;
     }
-    static void prepareRouteBatch(Path source,Path worldData,Path project) throws Exception {
+    static void prepareRouteBatch(Path source,Path worldData,Path project,boolean includeExisting) throws Exception {
         var world=load(worldData); var contents=map(map(map(world).get("data")).get("contents"));
         var seen=new HashSet<String>();
         for(var r:((ListTag)map(contents.get("routes")).get("records").value).values) {
-            var share=map(r).get("share"); if(share!=null && share.type==11) seen.add(Arrays.toString((int[])share.value));
+            var share=map(r).get("share"); if(!includeExisting && share!=null && share.type==11) seen.add(Arrays.toString((int[])share.value));
         }
         var functionDir=project.resolve("data/kbt/functions/share/batch"); Files.createDirectories(functionDir);
         var structureDir=project.resolve("data/kbt/structures/batch_routes"); Files.createDirectories(structureDir);
-        var dispatch=new StringBuilder(); var report=new StringBuilder("file\tname\tstatus\tfull_snapshot\n");
+        var digest=java.security.MessageDigest.getInstance("SHA-256");
+        var dispatch=new StringBuilder(); var report=new StringBuilder("file\tname\tstatus\tfull_snapshot\tkind\n");
         int index=0,skipped=0;
         try(var files=Files.list(source)) { for(var file:files.filter(p->p.toString().endsWith(".nbt")).sorted().toList()) {
             var root=load(file); var payload=findPayload(root);
@@ -191,25 +276,30 @@ public class ArchiveBridgeBackups {
             var record=map(map(payload).get("record"));
             var share=record.get("share"); if(share==null || share.type!=11 || ((int[])share.value).length!=4) throw new IOException("Missing share identity: "+file);
             String name=(String)record.get("name").value;
+            String kind=record.containsKey("mode") && record.get("mode").value.equals("movement")?"movement":"route";
             boolean full=map(payload).containsKey("blocks") && ((Number)map(payload).get("blocks").value).intValue()==1;
             if(!full && !record.containsKey("recipe")) throw new IOException("Missing generation recipe: "+file);
             if(!seen.add(Arrays.toString((int[])share.value))) {
-                report.append(file.getFileName()+"\t"+name+"\tskipped-existing-share\t"+full+"\n"); skipped++; continue;
+                report.append(file.getFileName()+"\t"+name+"\tskipped-existing-share\t"+full+"\t"+kind+"\n"); skipped++; continue;
             }
             String stem="route_"+index;
             Files.copy(file,structureDir.resolve(stem+".nbt"),StandardCopyOption.REPLACE_EXISTING);
             if(!Arrays.equals(Files.readAllBytes(file),Files.readAllBytes(structureDir.resolve(stem+".nbt")))) throw new IOException("Copy mismatch");
+            digest.update(Files.readAllBytes(file)); digest.update((byte)0);
             String load="data modify block 1000 231 -1102 name set value \"kbt:batch_routes/"+stem+"\"\n";
             if(full) load+="function kbt:share/import/blocks/begin\n";
             else load+="setblock 1000 232 -1102 minecraft:redstone_block\n";
             Files.writeString(functionDir.resolve(stem+".mcfunction"),load);
             dispatch.append("execute if score #batch_cursor kbt.settings matches "+index+" run function kbt:share/batch/"+stem+"\n");
-            report.append(file.getFileName()+"\t"+name+"\tqueued\t"+full+"\n"); index++;
+            report.append(file.getFileName()+"\t"+name+"\tqueued\t"+full+"\t"+kind+"\n"); index++;
         }}
         Files.writeString(functionDir.resolve("dispatch.mcfunction"),dispatch.toString());
         Files.writeString(functionDir.resolve("count.mcfunction"),"scoreboard players set #batch_count kbt.settings "+index+"\n");
+        String key="batch_"+java.util.HexFormat.of().formatHex(digest.digest());
+        Files.writeString(functionDir.resolve("plan_key.mcfunction"),"execute unless data storage kbt:route_batch {key:\""+key+"\"} run data modify storage kbt:route_batch state set value {cursor:0,phase:0,result:-1,done:0b}\ndata modify storage kbt:route_batch key set value \""+key+"\"\n");
         var reportDir=project.resolve("backups/route-batch"); Files.createDirectories(reportDir);
         Files.writeString(reportDir.resolve("manifest.tsv"),report.toString());
+        optimizeRouteBatch(project);
         System.out.println("Queued "+index+" files; skipped "+skipped+" existing share identities. Copies verified.");
     }
     static void inspectPayload(Tag t) {
@@ -218,7 +308,7 @@ public class ArchiveBridgeBackups {
             if(m.containsKey("kbt_share")) {
                 var payload=map(m.get("kbt_share")); System.out.println("PAYLOAD "+payload.keySet());
                 var record=map(payload.get("record"));
-                for(String key:List.of("name","share","bastion","layout","recipe")) System.out.println(key+" "+record.get(key));
+                for(String key:List.of("name","mode","share","bastion","layout","recipe")) System.out.println(key+" "+record.get(key));
             }
             for(var child:m.values()) inspectPayload(child);
         } else if(t.type==9) for(var child:((ListTag)t.value).values) inspectPayload(child);

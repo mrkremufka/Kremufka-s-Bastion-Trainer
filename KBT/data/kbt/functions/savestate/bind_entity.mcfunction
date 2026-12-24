@@ -14,3 +14,4 @@ scoreboard players set #ss_has_frozen kbt.settings 1
 execute if data storage kbt:savestate entity.nbt{NoGravity:1b} run tag @s add kbt.ss_gravity
 execute if data storage kbt:savestate entity.nbt{Invulnerable:1b} run tag @s add kbt.ss_invulnerable
 execute if entity @s[type=minecraft:armor_stand] run function kbt:savestate/bind_entity_scores
+execute if entity @s[type=minecraft:piglin] if data storage kbt:savestate entity.scores.kbt_origin store result score @s kbt.origin run data get storage kbt:savestate entity.scores.kbt_origin

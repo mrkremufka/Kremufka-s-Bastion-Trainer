@@ -1,4 +1,5 @@
 data modify storage kbt:route_mobs current set value {type:"minecraft:piglin",data:{}}
+execute if entity @s[type=minecraft:piglin] if score @s kbt.origin matches 1..22 store result storage kbt:route_mobs current.origin int 1 run scoreboard players get @s kbt.origin
 execute if entity @s[type=minecraft:hoglin] run data modify storage kbt:route_mobs current.type set value "minecraft:hoglin"
 execute if entity @s[type=minecraft:magma_cube] run data modify storage kbt:route_mobs current.type set value "minecraft:magma_cube"
 data modify storage kbt:route_mobs current.data.Pos set from entity @s Pos

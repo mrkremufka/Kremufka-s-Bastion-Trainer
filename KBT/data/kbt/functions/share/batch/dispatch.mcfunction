@@ -21,3 +21,11 @@ execute if score #batch_cursor kbt.settings matches 19 run function kbt:share/ba
 execute if score #batch_cursor kbt.settings matches 20 run function kbt:share/batch/route_20
 execute if score #batch_cursor kbt.settings matches 21 run function kbt:share/batch/route_21
 execute if score #batch_cursor kbt.settings matches 22 run function kbt:share/batch/route_22
+execute if score #batch_cursor kbt.settings matches 23 run function kbt:share/batch/route_23
+execute if score #batch_cursor kbt.settings matches 24 run function kbt:share/batch/route_24
+execute if score #batch_cursor kbt.settings matches 25 run function kbt:share/batch/route_25
+execute if score #batch_cursor kbt.settings matches 26 run function kbt:share/batch/route_26
+execute if score #batch_cursor kbt.settings matches 27 run function kbt:share/batch/route_27
+execute if score #batch_cursor kbt.settings matches 28 run function kbt:share/batch/route_28
+execute if score #batch_cursor kbt.settings matches 29 run function kbt:share/batch/route_29
+execute if score #batch_cursor kbt.settings matches 30 run function kbt:share/batch/route_30

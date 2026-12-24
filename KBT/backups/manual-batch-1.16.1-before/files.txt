@@ -1,0 +1,3 @@
+data/kbt/functions/share/batch/force.mcfunction
+data/kbt/functions/share/batch/force_ready.mcfunction
+data/kbt/functions/share/batch/run.mcfunction

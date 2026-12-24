@@ -1,24 +1,32 @@
-file	name	status	full_snapshot
-altoids-dt.nbt	Altoid's double triple	queued	false
-altoids_tt.nbt	Altoid's triple triple	queued	false
-avalanche.nbt	Avalanche	queued	false
-beefsalad.nbt	beefsalad	queued	false
-crispiest.nbt	Crispiest hole	queued	false
-dk_begginer.nbt	Donkey Kong	queued	false
-frankenstein.nbt	Frankenstein Topdown	queued	false
-hourglass.nbt	Hourglass	queued	false
-lodesteal.nbt	Lodesteal	queued	false
-lodestone_cracksmoker.nbt	Lodestone Cracksmoker	queued	true
-lttl.nbt	Left triple to lantern	queued	false
-lttlg.nbt	Left triple to left gap	queued	false
-mttg.nbt	Middle ttg 	queued	false
-pie-route.nbt	Pie Route	queued	false
-pink-panther.nbt	Pink panther	queued	false
-quickhunt.nbt	Quickhunt	queued	false
-rttl.nbt	Right triple to lantern 	queued	false
-rttlg.nbt	Right triple to left gap	queued	false
-safe-no-aggro-boomer.nbt	Safe No aggro Boomer	queued	false
-soog.nbt	Soog	queued	false
-stretched-dk.nbt	Stretched dk	queued	false
-topdown.nbt	Topdown	queued	false
-treasure-top-aggro.nbt	Treasure top aggro 	queued	false
+file	name	status	full_snapshot	kind
+altoids-dt.nbt	Altoid's double triple	queued	false	route
+altoids_tt.nbt	Altoid's triple triple	queued	false	route
+avalanche.nbt	Avalanche	queued	false	route
+beefsalad.nbt	beefsalad	queued	false	route
+bottom-piglin-bridge.nbt	Bottom piglins bridge 	queued	false	movement
+bridge-jump.nbt	Bridge jump	queued	false	movement
+chests-from-bottom.nbt	Looting triple from the bottom	queued	false	movement
+crispiest.nbt	Crispiest hole	queued	false	route
+dk_begginer.nbt	Donkey Kong	queued	false	route
+enter_z_hole.nbt	Enter Z hole 	queued	false	movement
+frankenstein.nbt	Frankenstein Topdown	queued	false	route
+hourglass.nbt	Hourglass	queued	false	route
+housing-stackup.nbt	Top Housing stackup	queued	false	movement
+lodesteal.nbt	Lodesteal	queued	false	route
+lodestone_cracksmoker.nbt	Lodestone Cracksmoker	queued	true	route
+lttl.nbt	Left triple to lantern	queued	false	route
+lttlg.nbt	Left triple to left gap	queued	false	route
+middle-topdown.nbt	Middle topdown 	queued	false	movement
+mttg.nbt	Middle ttg 	queued	false	route
+pie-route.nbt	Pie Route	queued	false	route
+pink-panther.nbt	Pink panther	queued	false	route
+quickhunt.nbt	Quickhunt	queued	false	route
+rttl.nbt	Right triple to lantern 	queued	false	route
+rttlg.nbt	Right triple to left gap	queued	false	route
+safe-no-aggro-boomer.nbt	Safe No aggro Boomer	queued	false	route
+soog.nbt	Soog	queued	false	route
+stables-stackup.nbt	Stables triple stackup	queued	false	movement
+stretched-dk.nbt	Stretched dk	queued	false	route
+topdown.nbt	Topdown	queued	false	route
+treasure-top-aggro.nbt	Treasure top aggro 	queued	false	route
+treasure-two-gold-blocks.nbt	Treasure two gold blocks 	queued	false	movement

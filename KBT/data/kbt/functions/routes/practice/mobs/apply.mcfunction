@@ -1,4 +1,5 @@
 execute if entity @s[type=minecraft:magma_cube] if data storage kbt:route_mobs current.data.Size run data modify entity @s Size set from storage kbt:route_mobs current.data.Size
+execute if entity @s[type=minecraft:piglin] if data storage kbt:route_mobs current.origin store result score @s kbt.origin run data get storage kbt:route_mobs current.origin
 execute if data storage kbt:route_mobs current.data.Health run data modify entity @s Health set from storage kbt:route_mobs current.data.Health
 data modify entity @s HandItems set from storage kbt:route_mobs current.data.HandItems
 data modify entity @s ArmorItems set from storage kbt:route_mobs current.data.ArmorItems
