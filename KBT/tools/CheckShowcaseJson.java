@@ -44,6 +44,7 @@ public class CheckShowcaseJson {
                 String json=TypeAdapters.JSON_ELEMENT.read(reader).getAsString();
                 JsonObject actual=strict(json);
                 if(!actual.getAsJsonObject("clickEvent").get("action").getAsString().equals("open_url")) throw new AssertionError("Compiled link must open a URL");
+                if(!actual.get("color").getAsString().equals("yellow")) throw new AssertionError("Showcase must use the same yellow as Info");
                 count++;
             }
             System.out.println("PASS: "+count+" compiled legacy link components parsed as strict JSON strings.");

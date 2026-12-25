@@ -4,7 +4,7 @@ execute unless score #rp_warp_wait kbt.settings matches 1 as @a[tag=kbt.fw_owner
 execute as @a[tag=kbt.rp_runner,scores={kbt.deaths=1..}] run function kbt:routes/practice/death
 execute as @a[tag=kbt.rp_respawn,tag=kbt.rp_phase_respawn,scores={kbt.hp=1..}] at @s run function kbt:routes/practice/phase/respawn
 execute as @a[tag=kbt.rp_respawn,tag=!kbt.rp_phase_respawn,scores={kbt.hp=1..}] at @s run function kbt:routes/practice/return_lobby
-execute if score #rp_active kbt.settings matches 1 as @a[tag=kbt.rp_runner,gamemode=survival,scores={kbt.hp=1..}] at @s run function kbt:routes/practice/controls/drop_tick
+execute if score #rp_active kbt.settings matches 1 as @a[tag=kbt.rp_runner,scores={kbt.hp=1..}] at @s run function kbt:routes/practice/controls/drop_tick
 execute if score #arena_migrate kbt.settings matches 1 in minecraft:the_nether run function kbt:routes/practice/migrate_arena
 execute if score #rp_active kbt.settings matches 0 run scoreboard players set @a[tag=kbt.rp_runner] kbt.run 0
 execute if score #rp_active kbt.settings matches 0 run tag @a remove kbt.rp_runner

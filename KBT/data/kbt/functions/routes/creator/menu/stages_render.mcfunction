@@ -2,7 +2,7 @@ scoreboard players enable @s kbt.rc_menu
 scoreboard players enable @s kbt.rc_stageui
 function kbt:routes/creator/phases/read
 tellraw @s {"text":"--- STAGES & PREVIEW ---","color":"aqua","bold":true}
-tellraw @s [{"text":"Current stage: ","color":"gray"},{"nbt":"draft.stage","storage":"kbt:routes","color":"aqua"}]
+tellraw @s [{"text":"Current stage: ","color":"gray"},{"nbt":"draft.stage","storage":"kbt:routes","color":"aqua"},{"text":" [X]","color":"red","clickEvent":{"action":"run_command","value":"/trigger kbt.rc_menu set 166"},"hoverEvent":{"action":"show_text","contents":{"text":"Delete this entire stage, including its tasks, checkpoints and Start/Finish points Undo restores it"}}}]
 data modify storage kbt:pagination arrows.previous set value '{"text":"[<] ","color":"dark_gray"}'
 execute if score #rcpn_selected kbt.settings matches 1.. if score #rcpn_selected kbt.settings <= #rcpn_count kbt.settings if score #rcpn_phase kbt.settings matches 2.. unless score #rcpn_previous kbt.settings = #rcpn_selected kbt.settings run data modify storage kbt:pagination arrows.previous set value '{"text":"[<] ","color":"light_purple","clickEvent":{"action":"run_command","value":"/trigger kbt.rc_menu set 139"}}'
 data modify storage kbt:pagination arrows.next set value '{"text":"[>]","color":"dark_gray"}'

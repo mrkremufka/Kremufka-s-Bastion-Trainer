@@ -105,8 +105,13 @@ public class ArchiveBridgeBackups {
             for(String url:urls) {
                 var uri=new java.net.URI(url);
                 if(!Set.of("https","http").contains(uri.getScheme()) || uri.getHost()==null) continue;
-                String json="{\"text\":\" [Showcase]\",\"color\":\"aqua\",\"clickEvent\":{\"action\":\"open_url\",\"value\":"+quote(url)+"}}";
-                output.append("execute if data storage kbt:route_showcase input{showcase:"+quote(url)+"} run data modify storage kbt:route_showcase row set value "+quote(json)+"\n");
+                String json="{\"text\":\" [Showcase]\",\"color\":\"yellow\",\"clickEvent\":{\"action\":\"open_url\",\"value\":"+quote(url)+"}}";
+                output.append("execute unless data storage kbt:route_showcase input.showcase_json if data storage kbt:route_showcase input{showcase:"+quote(url)+"} run data modify storage kbt:route_showcase row set value "+quote(json)+"\n");
+            }
+            var serialized=new TreeSet<String>(); collectShowcaseComponents(load(Path.of(args[1])),serialized);
+            for(String original:serialized) {
+                String yellow=original.replace("\"color\":\"aqua\"","\"color\":\"yellow\"");
+                if(!original.equals(yellow)) output.append("execute if data storage kbt:route_showcase input{showcase_json:"+quote(original)+"} run data modify storage kbt:route_showcase row set value "+quote(yellow)+"\n");
             }
             Files.writeString(Path.of(args[2]),output.toString()); System.out.println("Compiled legacy showcase links: "+urls.size()); return;
         }
@@ -251,6 +256,12 @@ public class ArchiveBridgeBackups {
             var value=map(t).get("showcase"); if(value!=null && value.type==8) urls.add((String)value.value);
             for(var c:map(t).values()) collectShowcases(c,urls);
         } else if(t.type==9) for(var c:((ListTag)t.value).values) collectShowcases(c,urls);
+    }
+    static void collectShowcaseComponents(Tag t,Set<String> components) {
+        if(t.type==10) {
+            var value=map(t).get("showcase_json"); if(value!=null && value.type==8) components.add((String)value.value);
+            for(var c:map(t).values()) collectShowcaseComponents(c,components);
+        } else if(t.type==9) for(var c:((ListTag)t.value).values) collectShowcaseComponents(c,components);
     }
     static Tag findPayload(Tag t) {
         if(t.type==10) {

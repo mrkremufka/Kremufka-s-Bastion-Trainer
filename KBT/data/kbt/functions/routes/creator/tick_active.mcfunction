@@ -1,5 +1,7 @@
 execute as @a[scores={kbt.creator=1,kbt.rc_stageui=1..32}] run function kbt:routes/creator/menu/stages_list/input
 execute as @a[scores={kbt.creator=1,kbt.rc_edit=1..}] run function kbt:routes/creator/edit/input
+execute as @a[scores={kbt.creator=1,kbt.rc_menu=164..165}] at @s run function kbt:routes/creator/checkpoint/action
+execute as @a[scores={kbt.creator=1,kbt.rc_menu=166}] run function kbt:routes/creator/stages/delete
 execute as @a[scores={kbt.creator=1,kbt.rc_move=1..}] at @s run function kbt:routes/creator/move/input
 execute as @a[scores={kbt.creator=1,kbt.rc_menu=135}] run function kbt:routes/creator/move/select
 execute as @a[scores={kbt.creator=1,kbt.rc_menu=136}] run function kbt:routes/creator/gold/select

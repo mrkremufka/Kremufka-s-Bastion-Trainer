@@ -7,6 +7,7 @@ execute store result score #re_preview_owner kbt.settings run data get entity @s
 scoreboard players set #re_preview_type kbt.settings 0
 execute store result score #re_preview_type kbt.settings run data get entity @s ArmorItems[0].tag.kbt_preview_element.type
 scoreboard players set #re_supported kbt.settings 0
+execute if score #re_preview_type kbt.settings matches 5 run scoreboard players set #re_supported kbt.settings 1
 execute if score #re_mode kbt.settings matches 1..2 run scoreboard players set #re_supported kbt.settings 1
 execute if score #re_preview_type kbt.settings matches 8 run scoreboard players set #re_supported kbt.settings 1
 execute if score #re_preview_type kbt.settings matches 12..13 run scoreboard players set #re_supported kbt.settings 1

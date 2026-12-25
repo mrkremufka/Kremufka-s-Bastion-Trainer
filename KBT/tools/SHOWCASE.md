@@ -4,7 +4,7 @@ Minecraft 1.16.1 interprets NBT text through a strict JSON reader. A compound's 
 
 The editor supplies a writable book containing a ready-made JSON component. Replace only the URL, leaving quotes and brackets intact, click Done without signing, then Apply Showcase. A temporary sign resolves the component before it is saved; an empty page removes it. Showcase metadata changes update the saved Custom Route without committing unrelated draft edits.
 
-Existing plain-URL metadata remains untouched. `legacy.mcfunction` supplies serialized components for known existing URLs, including the current saved YouTube link. To compile other legacy URLs from a world storage snapshot:
+Active Showcase buttons use yellow, matching Info; missing links remain gray. Existing plain-URL metadata remains untouched. `legacy.mcfunction` supplies yellow components for known existing URLs, including the current saved YouTube link, and display overrides for saved aqua components found in the snapshot. To compile other legacy URLs from a world storage snapshot:
 
 ```powershell
 java tools/ArchiveBridgeBackups.java --compile-showcase '<world>/data/command_storage_kbt.dat' data/kbt/functions/route_browser/catalog/showcase/legacy.mcfunction

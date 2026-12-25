@@ -33,3 +33,4 @@ scoreboard players set #rc_preview_append kbt.settings 0
 execute if score #rc_insertstage kbt.settings matches 1 run scoreboard players set #rc_preview_shift kbt.settings 1
 execute if score #rc_extend kbt.settings matches 1 run scoreboard players set #rc_preview_append kbt.settings 1
 function kbt:routes/creator/visuals/rebuild
+execute if data storage kbt:routes draft.checkpoint_chain run function kbt:routes/creator/checkpoint/menu
